@@ -40,6 +40,10 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+        'ldap' => [
+            'driver' => 'ldap',  // Indica que você usará o driver LDAP para autenticação
+            'provider' => 'ldap_users',  // Define um provider customizado
+        ],
     ],
 
     /*

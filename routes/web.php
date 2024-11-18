@@ -1,6 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\IndexController;
+use Adldap\Laravel\Facades\Adldap;
 
 /*
 |--------------------------------------------------------------------------
@@ -13,6 +15,16 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
+
+Route::get('/', [IndexController::class, 'index'])->name('intranet.home');
+Route::get('/encontrar', [IndexController::class, 'Encontrar'])->name('intranet.encontrar');
+Route::get('/unidades/{idUnidade}', [IndexController::class,'getUnidades']);
+
+Route::get('/test-ldap', function () {
+    try {
+        $user = Adldap::search()->users()->find('caian.morais');  // Substitua 'username' pelo nome do usuário de teste
+        return $user;
+    } catch (\Adldap\Auth\BindException $e) {
+        return 'Erro de conexão com o LDAP: ' . $e->getMessage();
+    }
 });
