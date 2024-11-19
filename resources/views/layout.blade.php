@@ -13,7 +13,34 @@
 		<link rel="stylesheet" type="text/css" href="{{ asset('css/style.css') }}">
 		<link rel="stylesheet" type="text/css" href="{{ asset('css/responsive.css') }}">
     </head>
-<body>
+<body style="min-height: 100vh;">
+
+    @if (session('toast_error'))
+    <div class="toast-container position-fixed top-0 end-0 p-3 toast_delay">
+        <div id="liveToast" class="toast show" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header border-danger">
+                <strong class="me-auto text-danger">Erro</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body">
+                {{ session('toast_error') }}
+            </div>
+        </div>
+    </div>
+    @elseif (session('toast_success'))
+    <div class="toast-container position-fixed top-0 end-0 p-3 toast_delay">
+        <div id="liveToast" class="toast show" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header border-success">
+                <strong class="me-auto text-success">Sucesso</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body">
+                {{ session('toast_success') }}
+            </div>
+        </div>
+    </div>
+    @endif
+
     {{-- CABEÇALHO --}}
     <div class="solutech-header-top" style="background-color: g;">
 		<div class="container">
@@ -23,6 +50,9 @@
 						<p>
 							<span><i class="fas fa-map-pin"></i>Coordenação de Tecnologia de Informação</span>
 							<a href="#"><i class="fas fa-envelope"></i>supervisao.ti@fiero.org.br</a>
+                            @if(auth()->check())
+                            <span><i class="fa-solid fa-user"></i>{{ auth()->user()->name }}</span>
+                            @endif
 						</p>
 					</div>
 				</div>
@@ -46,26 +76,40 @@
     {{-- CONTEÚDO DA PÁGINA --}}
 
     {{-- RODAPÉ --}}
-    <div class="witrfm_area mt-5">
-        <div class="footer-bottom">
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-9 col-md-9  col-sm-12">
-                        <div class="copy-right-text">
-                            <p>2024-2025 © Sistemas FIERO, desenvolvido por <strong>Coordenação de Tecnologia da Informação</strong>.</p>
+    <footer style="margin-top: auto;">
+        <div class="witrfm_area mt-5">
+            <div class="footer-bottom">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-9 col-md-9  col-sm-12">
+                            <div class="copy-right-text">
+                                <p>2024-2025 © Sistemas FIERO, desenvolvido por 
+                                    <a href="{{route('intranet.admin')}}" style="text-decoration:none; color:#fff;">
+                                        <strong>
+                                            Coordenação de Tecnologia da Informação
+                                        </strong>
+                                    </a>
+                                    &nbsp;
+                                    @if (auth()->check())
+                                    <a style="text-decoration:none; color:#fff;" href="{{ route('intranet.logout') }}">
+                                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                                    </a>
+                                    @endif
+                                </p>
+                            </div>
                         </div>
-                    </div>
-                    <div class="col-lg-3 col-md-3">				
-                        <div class="footer-menu">
-                            <ul class="text-right">
-                                <li><a href="#">Open Source</a></li>
-                            </ul> 				
+                        <div class="col-lg-3 col-md-3">				
+                            <div class="footer-menu">
+                                <ul class="text-right">
+                                    <li><a href="#">Open Source</a></li>
+                                </ul> 				
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
+    </footer>
     {{-- FIM DO RODAPÉ --}}
 
     {{-- Include All JS --}} 

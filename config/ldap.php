@@ -235,19 +235,6 @@ return [
                 'use_tls' => env('LDAP_USE_TLS', false),
 
             ],
-
         ],
-
     ],
-    'search' => [
-        'filter' => '(&(&(objectClass=user)(objectCategory=person)))',  // Filtro LDAP para encontrar o usuário
-        'base_dn' => 'dc=fiero,dc=org',  // A base DN para a busca
-        'username_attribute' => 'sAMAccountName',  // Atributo utilizado para a busca (geralmente é 'sAMAccountName' ou 'userPrincipalName')
-    ],
-    'group' => [
-        'enabled' => true,
-        'filter' => '(&(objectClass=group)(cn=Coordenação Tecnologia da Informação))',  // Substitua 'SeuGrupo' pelo nome do grupo
-    ],
-
-
 ];

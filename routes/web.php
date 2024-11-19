@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\IndexController;
+use App\Http\Controllers\ServicoController;
 use Adldap\Laravel\Facades\Adldap;
 
 /*
@@ -20,11 +22,45 @@ Route::get('/', [IndexController::class, 'index'])->name('intranet.home');
 Route::get('/encontrar', [IndexController::class, 'Encontrar'])->name('intranet.encontrar');
 Route::get('/unidades/{idUnidade}', [IndexController::class,'getUnidades']);
 
+Route::get('/admin', [AuthController::class, 'Login'])->name('intranet.admin');
+Route::post('/auth', [AuthController::class,'Autenticar'])->name('intranet.auth');
+Route::get('/logout', [AuthController::class,'Logout'])->name('intranet.logout');
+
+Route::prefix('servicos')->group(function () {
+    Route::post('/store', [ServicoController::class, 'store'])->name('servicos.store');
+    Route::get('/{id}', [ServicoController::class, 'show'])->name('servicos.show');
+    Route::put('/{id}', [ServicoController::class, 'update'])->name('servicos.update');
+    Route::delete('/{id}', [ServicoController::class, 'destroy'])->name('servicos.destroy');
+});
+
+
 Route::get('/test-ldap', function () {
     try {
-        $user = Adldap::search()->users()->find('caian.morais');  // Substitua 'username' pelo nome do usuário de teste
-        return $user;
-    } catch (\Adldap\Auth\BindException $e) {
-        return 'Erro de conexão com o LDAP: ' . $e->getMessage();
+        $groupDN = 'CN=Coordenação Tecnologia da Informação,OU=Informatica,OU=CasaDaIndustria,DC=fiero,DC=org';  // DN do grupo que você deseja filtrar
+
+        $user = Adldap::search()->users()
+            ->where('sAMAccountName', '=', 'caian.morais')
+            ->where('memberOf', '=', $groupDN)
+            ->first();
+
+        if ($user) {
+            return response()->json($user->getAttributes(), 200, [], JSON_INVALID_UTF8_IGNORE);
+        } else {
+            return 'Usuário não encontrado ou fora do grupo.';
+        }
+    } catch (\Exception $e) {
+        return 'Erro ao conectar ao AD: ' . $e->getMessage();
+    }
+});
+
+
+Route::get('/test-ad', function () {
+    try {
+        $ldap = Adldap::getProvider('default');
+        $ldap->connect();
+
+        return 'Conexão ao AD foi bem-sucedida!';
+    } catch (\Exception $e) {
+        return 'Erro ao conectar ao AD: ' . $e->getMessage();
     }
 });

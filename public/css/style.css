@@ -11410,7 +11410,7 @@ p.form-messege{
      background: #0c5adb1F;
 }
  .solutech_serivce_area {
-     padding:95px 0px 70px;
+     padding:95px 0px 50px;
      background:#00247E08;
 }
  .serivce_bg .witr_feature_btn2 a {
@@ -12438,9 +12438,10 @@ p.form-messege{
      padding:93px 0px 100px;
 }
  .apartment_area .witr_apartment_form form select, .apartment_area .witr_apartment_form input {
-     background:#0c5adb;
+     background:#fff;
      padding-left: 30px;
-     color:#fff;
+     border: 2px solid #0c5adb;
+     color:#0c5adb;
 }
  .apartment_area .witr_apartment_form textarea {
      height: 150px;
@@ -12538,4 +12539,21 @@ p.form-messege{
 
 .witr_feature2 {
     height: 100%;
+}
+
+.toast_delay {
+    opacity: 1;
+    transition: opacity 1.5s ease-in-out;
+    animation: fadeOut 1s 3s forwards;
+}
+
+.toast_delay:hover {
+    opacity: 1;
+    animation: none;
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+    }
 }
