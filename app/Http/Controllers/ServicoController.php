@@ -53,7 +53,9 @@ class ServicoController extends Controller
         }
 
         $servico->save();
-        return response()->json(['message' => 'Serviço atualizado com sucesso.']);
+        return redirect()
+        ->route('intranet.home')
+        ->with('toast_success', 'Serviço atualizado com sucesso.');
     }
 
     public function destroy($id)
@@ -66,6 +68,8 @@ class ServicoController extends Controller
 
         $servico->delete();
 
-        return redirect()->route('intranet.home')->with('toast_success', 'Serviço excluído com sucesso.');
+        return redirect()
+            ->route('intranet.home')
+            ->with('toast_success', 'Serviço excluído com sucesso.');
     }
 }

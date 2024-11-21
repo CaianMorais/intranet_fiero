@@ -22,6 +22,7 @@
 					<div class="witr_section_title">
 						<div class="witr_section_title_inner text-start">
 							<h3>INTRANET</h3>
+							<i class="fa-solid fa-clock fa-spin"></i> &nbsp;<span id="datetime"></span>
 							<div class="top-right-menu">
 								<ul class="social-icons text-right text_m_center">
 									<li><a style="color:gray" href="{{route('intranet.home')}}"><i class="fa-solid fa-house"></i> Início</a></li>
@@ -38,6 +39,7 @@
 			<div class="row service_top">
 				{{-- CARD SERVICOS --}}
 
+				{{-- SE NÃO TIVER LOGADO!! (É USUÁRIO) --}}
 				@if (!auth()->check())
 					@foreach ($servicos as $servico)
 						<div class="col-lg-2 col-md-4 col-sm-8 px-0">
@@ -56,26 +58,30 @@
 							</div>
 						</div>
 					@endforeach
+				{{-- SE TIVER LOGADO!! (É ADM) --}}
 				@else
-					@foreach ($servicos as $servico)
-						<div class="col-lg-2 col-md-4 col-sm-8 px-0">
-							<div class="all_feature_color single_feature2 text-center">           
-								<div class="witr_feature2 p-4" style="background-color: {{ $servico->cor_card_servico }};">					
-									<div class="witr_fea2_icon_top">
-									<a href="{{ $servico->url_servico }}" class="edit-service-btn" target="_blank" data-id="{{ $servico->id }}" data-bs-toggle="modal" data-bs-target="#editService"><img src="{{ asset($servico->img_servico) }}" style="width:80px; height: 80px;"></a>	
-									</div>
-									<h3>
-										<a href="{{ $servico->url_servico }}" class="edit-service-btn" target="_blank" data-id="{{ $servico->id }}" data-bs-toggle="modal" data-bs-target="#editService">{{ $servico->nome_servico }}</a>
-									</h3>
-									<div class="witr_feature2_icon">					
-										<img src="{{ asset($servico->img_servico) }}" style="width:150px; height:150px;">
+					@if($servicos)
+						@foreach ($servicos as $servico)
+							<div class="col-lg-2 col-md-4 col-sm-8 px-0">
+								<div class="all_feature_color single_feature2 text-center">           
+									<div class="witr_feature2 p-4" style="background-color: {{ $servico->cor_card_servico }};">					
+										<div class="witr_fea2_icon_top">
+										<a href="javascript:void()" class="edit-service-btn" data-id="{{ $servico->id }}" data-bs-toggle="modal" data-bs-target="#editService"><img src="{{ asset($servico->img_servico) }}" style="width:80px; height: 80px;"></a>	
+										</div>
+										<h3>
+											<a href="javascript:void()" class="edit-service-btn" data-id="{{ $servico->id }}" data-bs-toggle="modal" data-bs-target="#editService">{{ $servico->nome_servico }}</a>
+										</h3>
+										<div class="witr_feature2_icon">					
+											<img src="{{ asset($servico->img_servico) }}" style="width:150px; height:150px;">
+										</div>
 									</div>
 								</div>
 							</div>
-						</div>
-					@endforeach
+						@endforeach
+					@endif
 				@endif
 
+				{{-- BOTÃO DE ADICIONAR CASO ESTEJA LOGADO --}}
 				@if(auth()->check())
 				<div class="col-lg-2 col-md-4 col-sm-8 px-0">
 					<div class="all_feature_color single_feature2 text-center">           
@@ -176,7 +182,7 @@
 	</div>
 
 	@if (auth()->check())
-	<!-- Modal -->
+	<!-- Modal de Adicionar-->
 	<div class="modal fade" id="newService" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
 		<div class="modal-dialog">
 			<div class="modal-content">
@@ -220,9 +226,9 @@
 	</div>
 	@endif
 		
-	@if (auth()->check())
+	@if (auth()->check() && isset($servico))
 	<!-- Formulário de Exclusão -->
-	<form action="{{ route("servicos.destroy", $servico->id) }}" id="deleteServiceForm" method="post" style="display: none;">
+	<form action="{{ route("servicos.destroy", $servico->id ?? '') }}" id="deleteServiceForm" method="post" style="display: none;">
 		@csrf
 		@method('DELETE')
 	</form>
@@ -234,7 +240,7 @@
 					<h1 class="modal-title fs-5" id="editModalLabel">Editar Serviço</h1>
 					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 				</div>
-				<form action="{{ route('servicos.update', $servico->id) }}" method="POST" enctype="multipart/form-data">
+				<form action="{{ route('servicos.update', $servico->id ?? '') }}" method="POST" enctype="multipart/form-data" id="editServiceForm">
 					@csrf
 					@method('PUT')
 					<div class="modal-body">
@@ -259,8 +265,9 @@
 						</div>
 					</div>
 					<div class="modal-footer">
-						<button type="submit" class="btn btn-primary">Salvar</button>
-						<button type="button" id="deleteServiceButton" class="btn btn-danger">Excluir</button>
+						<a role="button" class="btn btn-info" href="" target="_blank" id="accessServiceButton"><i class="fa-solid fa-up-right-from-square"></i> Acessar</a>
+						<button type="button" id="deleteServiceButton" class="btn btn-danger"><i class="fa-solid fa-trash"></i> Excluir</button>
+						<button type="submit" class="btn btn-success"><i class="fa-solid fa-floppy-disk"></i> Salvar</button>
 					</div>
 				</form>
 			</div>
@@ -271,4 +278,5 @@
 	@if(auth()->check())
 		<script src="{{ asset('js/servicos.js') }}"></script>
 	@endif
+	<script src="{{ asset('js/timer.js') }}"></script>
 @endsection

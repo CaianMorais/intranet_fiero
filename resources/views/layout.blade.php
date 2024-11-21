@@ -6,7 +6,7 @@
 		<title>Intranet FIERO</title>
 		<meta name="description" content="">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
-        <link rel="icon"  type="image/png" href="{{ asset('images/favicon.png') }}">		
+        <link rel="icon"  type="image/png" href="{{ asset('images/FIERO LOGO ICON.png') }}">		
         <link rel="stylesheet" type="text/css" href="{{ asset('css/bootstrap.min.css') }}">
         <link rel="stylesheet" type="text/css" href="{{ asset('venobox/venobox.css') }}">
         <link rel="stylesheet" type="text/css" href="{{ asset('css/plugin_theme_css.css') }}">       
@@ -49,7 +49,7 @@
 					<div class="top-address text-left">
 						<p>
 							<span><i class="fas fa-map-pin"></i>Coordenação de Tecnologia de Informação</span>
-							<a href="#"><i class="fas fa-envelope"></i>supervisao.ti@fiero.org.br</a>
+							<a href="mailto:coordenacao.ti@fiero.org.br"><i class="fas fa-envelope"></i>coordenacao.ti@fiero.org.br</a>
                             @if(auth()->check())
                             <span><i class="fa-solid fa-user"></i>{{ auth()->user()->name }}</span>
                             @endif
@@ -101,7 +101,7 @@
                         <div class="col-lg-3 col-md-3">				
                             <div class="footer-menu">
                                 <ul class="text-right">
-                                    <li><a href="#">Open Source</a></li>
+                                    <li><a target="_blank" href="https://github.com/CaianMorais/intranet_fiero_v2">Open Source</a></li>
                                 </ul> 				
                             </div>
                         </div>
