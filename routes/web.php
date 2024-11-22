@@ -34,33 +34,33 @@ Route::prefix('servicos')->group(function () {
 });
 
 
-Route::get('/test-ldap', function () {
-    try {
-        $groupDN = 'CN=Coordenação Tecnologia da Informação,OU=Informatica,OU=CasaDaIndustria,DC=fiero,DC=org';  // DN do grupo que você deseja filtrar
+// Route::get('/test-ldap', function () {
+//     try {
+//         $groupDN = 'CN=Coordenação Tecnologia da Informação,OU=Informatica,OU=CasaDaIndustria,DC=fiero,DC=org';  // DN do grupo que você deseja filtrar
 
-        $user = Adldap::search()->users()
-            ->where('sAMAccountName', '=', 'caian.morais')
-            ->where('memberOf', '=', $groupDN)
-            ->first();
+//         $user = Adldap::search()->users()
+//             ->where('sAMAccountName', '=', 'sandro.nascimento')
+//             ->where('memberOf', '=', $groupDN)
+//             ->first();
 
-        if ($user) {
-            return response()->json($user->getAttributes(), 200, [], JSON_INVALID_UTF8_IGNORE);
-        } else {
-            return 'Usuário não encontrado ou fora do grupo.';
-        }
-    } catch (\Exception $e) {
-        return 'Erro ao conectar ao AD: ' . $e->getMessage();
-    }
-});
+//         if ($user) {
+//             return response()->json($user->getAttributes(), 200, [], JSON_INVALID_UTF8_IGNORE);
+//         } else {
+//             return 'Usuário não encontrado ou fora do grupo.';
+//         }
+//     } catch (\Exception $e) {
+//         return 'Erro ao conectar ao AD: ' . $e->getMessage();
+//     }
+// });
 
 
-Route::get('/test-ad', function () {
-    try {
-        $ldap = Adldap::getProvider('default');
-        $ldap->connect();
+// Route::get('/test-ad', function () {
+//     try {
+//         $ldap = Adldap::getProvider('default');
+//         $ldap->connect();
 
-        return 'Conexão ao AD foi bem-sucedida!';
-    } catch (\Exception $e) {
-        return 'Erro ao conectar ao AD: ' . $e->getMessage();
-    }
-});
+//         return 'Conexão ao AD foi bem-sucedida!';
+//     } catch (\Exception $e) {
+//         return 'Erro ao conectar ao AD: ' . $e->getMessage();
+//     }
+// });

@@ -9,17 +9,17 @@ function getDateTime() {
     
     var alertaPonto = '';
 
-    //Entre 7:15 e 8:15 e entre 17:30 e 18:00,
+    //Entre 7:15 e 8:15 e entre 17:30 e 18:05,
     //um lembrete de marcar ponto fica exibido ao lado do relógio.
     if ((hour === 7 && minute >= 15) || (hour === 8 && minute <= 15) ||
         (hour === 17 && minute >= 30) || (hour === 18 && minute <= 5))
     {
-        alertaPonto = '<span style="color:#ff0000;"> &nbsp; <i class="fa-solid fa-right-long"></i> Lembrete: Marcar o ponto</span>';
+        alertaPonto = '<span style="color:#fc8803;"> &nbsp; <i class="fa-solid fa-right-long"></i> Lembrete: Marcar o ponto</span>';
     }
     //Entre 11:00 e 14:00, emite um alerta informando hora de almoço
-    else if ((hour === 11 && minute >= 0) && (hour === 14 && minute <= 0))
+    else if ((hour === 11 && minute >= 1) || (hour === 13 && minute <= 59))
     {
-        alertaPonto = '<span style="color:#ff0000;"> &nbsp; <i class="fa-solid fa-right-long"></i> Hprário de almoço</span>';
+        alertaPonto = '<span style="color:#fc8803;"> &nbsp; <i class="fa-solid fa-right-long"></i> Horário de almoço</span>';
     }
 
     if(month.toString().length == 1) {

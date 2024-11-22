@@ -102,6 +102,7 @@
                             <div class="footer-menu">
                                 <ul class="text-right">
                                     <li><a target="_blank" href="https://github.com/CaianMorais/intranet_fiero_v2">Open Source</a></li>
+                                    <li><a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#aboutIntranet"><i title="Sobre o Intranet" class="fa-solid fa-circle-info"></i></a></li>
                                 </ul> 				
                             </div>
                         </div>
@@ -111,6 +112,27 @@
         </div>
     </footer>
     {{-- FIM DO RODAPÉ --}}
+
+    <!-- Modal -->
+    <div class="modal fade" id="aboutIntranet" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Sobre o Intranet FIERO</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <ul>
+                        <li><i class="fa-solid fa-network-wired"></i></i>&nbsp; Sistema interno da FIERO</li>
+                        <li><i class="fa-brands fa-php"></i>&nbsp; Desenvolvido em Laravel com PHP 7.4.33</li>
+                        <li><i class="fa-solid fa-code"></i>&nbsp; Software de código aberto</li>
+                        <li><i class="fa-brands fa-html5"></i>&nbsp; Template gratuito <a target="_blank" href="https://www.templatemonster.com/pt-br/templates-de-site/189863.html">Solutech</a> </li>
+                        <li><i class="fa-solid fa-terminal"></i>&nbsp; Dev: Caian Quirino</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
 
     {{-- Include All JS --}} 
     <script src="{{ asset('js/jquery-3.5.1.min.js') }}"></script>
@@ -125,5 +147,6 @@
     <script src="{{ asset('js/map.js') }}"></script>		
     <script src="{{ asset('js/theme.js') }}"></script>
     <script src="{{ asset('js/app.js') }}"></script>
+    <script src="{{ asset('js/timer.js') }}"></script>
 </body>
 </html>
