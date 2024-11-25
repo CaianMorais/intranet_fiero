@@ -12,6 +12,7 @@
         <link rel="stylesheet" type="text/css" href="{{ asset('css/plugin_theme_css.css') }}">       
 		<link rel="stylesheet" type="text/css" href="{{ asset('css/style.css') }}">
 		<link rel="stylesheet" type="text/css" href="{{ asset('css/responsive.css') }}">
+        <link rel="stylesheet" type="text/css" href="{{ asset('css/select2.min.css') }}">
     </head>
 <body style="min-height: 100vh;">
 
@@ -148,5 +149,7 @@
     <script src="{{ asset('js/theme.js') }}"></script>
     <script src="{{ asset('js/app.js') }}"></script>
     <script src="{{ asset('js/timer.js') }}"></script>
+    <script src="{{ asset('js/select2.min.js') }}"></script>
+    <script src="{{ asset('js/glpi.js') }}"></script>
 </body>
 </html>
