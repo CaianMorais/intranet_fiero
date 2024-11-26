@@ -85,11 +85,17 @@
                         <div class="col-lg-9 col-md-9  col-sm-12">
                             <div class="copy-right-text">
                                 <p>2024-2025 © Sistemas FIERO, desenvolvido por 
-                                    <a href="{{route('intranet.admin')}}" style="text-decoration:none; color:#fff;">
+                                    @if (!auth()->check())
+                                        <a href="{{route('intranet.admin')}}" style="text-decoration:none; color:#fff;">
+                                            <strong>
+                                                Coordenação de Tecnologia da Informação
+                                            </strong>
+                                        </a>
+                                    @else
                                         <strong>
                                             Coordenação de Tecnologia da Informação
                                         </strong>
-                                    </a>
+                                    @endif
                                     &nbsp;
                                     @if (auth()->check())
                                     <a style="text-decoration:none; color:#fff;" href="{{ route('intranet.logout') }}">

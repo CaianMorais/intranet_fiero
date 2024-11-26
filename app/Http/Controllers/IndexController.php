@@ -23,6 +23,7 @@ class IndexController extends Controller
 
         // $ip = file_get_contents('https://api.ipify.org');
         $ip = request()->ip();
+        $hostname = gethostname();
 
         setlocale(LC_TIME, 'pt_BR', 'pt_BR.utf-8', 'pt_BR.utf-8', 'portuguese');
         date_default_timezone_set('America/Sao_Paulo');
