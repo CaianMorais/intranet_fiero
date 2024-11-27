@@ -6,6 +6,7 @@ use App\Http\Controllers\IndexController;
 use App\Http\Controllers\ServicoController;
 use App\Http\Controllers\GlpiController;
 use Adldap\Laravel\Facades\Adldap;
+use App\Http\Controllers\NotificacoesController;
 
 /*
 |--------------------------------------------------------------------------
@@ -34,6 +35,11 @@ Route::prefix('servicos')->group(function () {
     Route::get('/{id}', [ServicoController::class, 'show'])->name('servicos.show');
     Route::put('/{id}', [ServicoController::class, 'update'])->name('servicos.update');
     Route::delete('/{id}', [ServicoController::class, 'destroy'])->name('servicos.destroy');
+});
+
+Route::prefix('notificacoes')->group(function () {
+    Route::get('/criar', [NotificacoesController::class, 'criar'])->name('notificacao.criar');
+    Route::post('/store', [NotificacoesController::class, 'store'])->name('notificacao.store');
 });
 
 
