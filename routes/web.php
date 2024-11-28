@@ -38,7 +38,7 @@ Route::prefix('servicos')->group(function () {
 });
 
 Route::prefix('notificacoes')->group(function () {
-    Route::get('/criar', [NotificacoesController::class, 'criar'])->name('notificacao.criar');
+    Route::get('/', [NotificacoesController::class, 'criar'])->name('notificacao.home');
     Route::post('/store', [NotificacoesController::class, 'store'])->name('notificacao.store');
 });
 

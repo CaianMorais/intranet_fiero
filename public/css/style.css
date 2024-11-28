@@ -510,18 +510,22 @@ p.form-messege{
      */
      border-collapse: collapse;
      border-spacing: 0;
-     font-size: 18px;
+     font-size: 16px;
      line-height: 2;
      margin: 0 0 20px;
      width: 100%;
 }
  th {
+     text-align: center;
+     vertical-align: middle;
      font-weight: bold;
-     text-transform: uppercase;
-    /* border: 1px solid #ededed;
+     /*text-transform: uppercase;
+     border: 1px solid #ededed;
      */
 }
  td {
+     text-align: center;
+     vertical-align: middle;
      border-bottom: 1px solid #ededed;
      padding: 6px 10px 6px 0;
 }

@@ -12,34 +12,67 @@ class NotificacoesController extends Controller
 {
     public function criar()
     {
+        if(!auth()->check()) return redirect()
+            ->back()
+            ->with("toast_error","Você precisa ser administrador do sistema para acessar essa funcionalidade.");
+        
         $cidades = Cidades::all();
         $unidades = UnidadesIntranet::all();
+        $notificacoes = Notificacoes::with('notificacoes_alvo')->get();
+            
         return view('notificacoes.criar')
             ->with('cidades', $cidades)
-            ->with('unidades', $unidades);
+            ->with('unidades', $unidades)
+            ->with('notificacoes', $notificacoes);
     }
 
     public function store(Request $request)
     {
-        logger($request->all());
-        $validatedData = $request->validate([
-            'mensagem' => 'required|string',
-            'sigla_cidade' => 'required|string',
-            'siglas_unidade' => 'required|array|min:1',
-        ]);
+        //ISSO FOI TAO DIFICIL FAZER QUE TENHO QUE DETALHAR EM COMENTARIOS
 
-        $notificacao = Notificacoes::create([
-            'mensagem' => $validatedData['mensagem'],
-            'publicado' => true,
-        ]);
+        //PARA TESTES
+        //logger('Dados recebidos:', $request->all());
 
-        foreach ($validatedData['siglas_unidade'] as $siglaUnidade) {
-            NotificacoesAlvo::create([
-                'notificacao_id' => $notificacao->id,
-                'alvo' => $validatedData['sigla_cidade'] . '-' . $siglaUnidade,
+        //SE AS UNIDADES FOR UM ARRAY, EXTRAI ELES DO JSON ANTES DE VALIDAR
+        if (is_array($request->input('siglas_unidade'))) {
+            $request->merge([
+                'siglas_unidade' => $request->input('siglas_unidade')[0],
             ]);
         }
+        $validatedData = $request->validate([
+            'mensagem' => 'required|string',
+            'assunto' => 'required|string',
+            'sigla_cidade' => 'required|string',
+            'siglas_unidade' => 'required|json',
+        ]);
 
-        return redirect()->route('notificacao.criar')->with('toast_success', 'Notificação criada com sucesso');
+        //PARA TESTES
+        //dd($validatedData);
+        //logger('Siglas Unidade (validated):', $validatedData['siglas_unidade']);
+
+        // DECODIFICA O JSON PARA FORMAR O ARRAY
+        $siglasUnidade = json_decode($validatedData['siglas_unidade'], true);
+
+        //SE FOR UM ARRAY PARA O PHP
+        if (is_array($siglasUnidade)) {
+
+            //CRIA A NOTIFICAÇÃO
+            $notificacao = Notificacoes::create([
+                'mensagem' => $validatedData['mensagem'],
+                'publicado' => true,
+                'assunto' => $validatedData['assunto'],
+                'autor' => auth()->user()->name,
+            ]);
+
+            //PARA CADA UNIDADE NO ARRAY, GERA UM ALVO PARA A NOTIFICAÇÃO CRIADA ACIMA
+            foreach ($siglasUnidade as $siglaUnidade) {
+                NotificacoesAlvo::create([
+                    'notificacao_id' => $notificacao->id,
+                    'alvo' => $validatedData['sigla_cidade'] . '-' . $siglaUnidade,
+                ]);
+            }
+        }
+
+        return redirect()->route('notificacao.home')->with('toast_success', 'Notificação criada com sucesso');
     }
 }

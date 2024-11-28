@@ -9,10 +9,10 @@ class Notificacoes extends Model
 {
     protected $connection = 'mysql';
     protected $table = 'notificacoes';
-    protected $fillable = ['mensagem', 'publicado'];
+    protected $fillable = ['mensagem', 'publicado', 'assunto', 'autor'];
 
     public function notificacoes_alvo()
     {
-        return $this->hasMany(NotificacoesAlvo::class, 'id_notificacao', 'id');
+        return $this->hasMany(NotificacoesAlvo::class, 'notificacao_id', 'id');
     }
 }

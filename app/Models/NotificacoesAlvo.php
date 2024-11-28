@@ -13,6 +13,6 @@ class NotificacoesAlvo extends Model
 
     public function notificacoes()
     {
-        return $this->belongsTo(Notificacoes::class, 'id_notificacao', 'id');
+        return $this->belongsTo(Notificacoes::class, 'notificacao_id', 'id');
     }
 }
