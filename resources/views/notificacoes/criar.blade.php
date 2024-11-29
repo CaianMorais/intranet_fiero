@@ -73,7 +73,7 @@
                     @foreach ($notificacoes as $notificacao)
                     <tr>
                         <th scope="row">{{ $notificacao->id }}</th>
-                        <th>{{ date_format($notificacao->created_at,'d-m-y') }}</th>
+                        <th>{{ date_format($notificacao->created_at,'d/m/y') }}</th>
                         <th>{{ $notificacao->assunto }}</th>
                         <th>{{ $notificacao->autor }}</th>
                         <th>
