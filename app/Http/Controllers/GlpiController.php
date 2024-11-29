@@ -18,8 +18,11 @@ class GlpiController extends Controller
             'glpi_computers.name as computer_name')
             ->get();
 
+        $notificacoes_ativas = verificarNotificacoes();
+
         return view("intranet.computadores")
-            ->with('computadores', $computadores);
+            ->with('computadores', $computadores)
+            ->with('notificacoes_ativas', $notificacoes_ativas);
     }
 
     public function getComputer($idComputer)

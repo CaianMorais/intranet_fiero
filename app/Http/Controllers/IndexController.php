@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\Servico;
 use App\Models\Unidades;
 use App\Models\Computers;
+use App\Models\Notificacoes;
 use Exception;
 
 class IndexController extends Controller
@@ -21,9 +22,7 @@ class IndexController extends Controller
 
         $contarnoticia = $noticias->count();
 
-        // $ip = file_get_contents('https://api.ipify.org');
-        $ip = request()->ip();
-        $hostname = gethostname();
+        $notificacoes_ativas = verificarNotificacoes();
 
         setlocale(LC_TIME, 'pt_BR', 'pt_BR.utf-8', 'pt_BR.utf-8', 'portuguese');
         date_default_timezone_set('America/Sao_Paulo');
@@ -31,7 +30,8 @@ class IndexController extends Controller
         return view('intranet')
             ->with('servicos', $servicos)
             ->with('noticias', $noticias)
-            ->with('contador', $contarnoticia);
+            ->with('contador', $contarnoticia)
+            ->with('notificacoes_ativas', $notificacoes_ativas);
     }
 
     public function Encontrar(Request $request){
@@ -43,7 +43,11 @@ class IndexController extends Controller
             setlocale(LC_TIME, 'pt_BR', 'pt_BR.utf-8', 'pt_BR.utf-8', 'portuguese');
             date_default_timezone_set('America/Sao_Paulo');
 
-            return view('intranet.encontrar')->with('unidade', $unidades);
+            $notificacoes_ativas = verificarNotificacoes();
+
+            return view('intranet.encontrar')
+            ->with('unidade', $unidades)
+            ->with('notificacoes_ativas', $notificacoes_ativas);
         }
         catch(Exception $e){
             abort(404, $e->getMessage());

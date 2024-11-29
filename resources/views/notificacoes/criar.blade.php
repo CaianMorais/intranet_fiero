@@ -29,7 +29,7 @@
             <br>
 
             <h3 for="editor">Mensagem</h3>
-            <div id="editor">
+            <div id="editor" style="background-color:#fff;">
             </div>
 
             <br>
@@ -61,22 +61,23 @@
             <table class="table table-bordered table-responsive table-striped">
                 <thead>
                     <tr>
-                        <th scope="col"><strong>ID</strong></th>
-                        <th scope="col"><strong>Criado em</strong></th>
-                        <th scope="col"><strong>Assunto</strong></th>
-                        <th scope="col"><strong>Autor</strong></th>
-                        <th scope="col"><strong>Alvo</strong></th>
-                        <th scope="col"><strong>Publicado?</strong></th>
+                        <th class="text-center"><strong>ID</strong></th>
+                        <th class="text-center"><strong>Criado em</strong></th>
+                        <th class="text-center"><strong>Assunto</strong></th>
+                        <th class="text-center"><strong>Autor</strong></th>
+                        <th class="text-center"><strong>Alvo</strong></th>
+                        <th class="text-center"><strong>Publicado?</strong></th>
+                        <th class="text-center"><strong>Ação</strong></th>
                     </tr>
                 </thead>
                 <tbody>
                     @foreach ($notificacoes as $notificacao)
                     <tr>
-                        <th scope="row">{{ $notificacao->id }}</th>
-                        <th>{{ date_format($notificacao->created_at,'d/m/y') }}</th>
-                        <th>{{ $notificacao->assunto }}</th>
-                        <th>{{ $notificacao->autor }}</th>
-                        <th>
+                        <th class="text-center"><a href="{{ route('notificacoes.view', $notificacao->id) }}">{{ $notificacao->id }}</a></th>
+                        <th class="text-center">{{ date_format($notificacao->created_at,'d/m/y H:i:s') }}</th>
+                        <th class="text-center"><a href="{{ route('notificacoes.view', $notificacao->id) }}">{{ $notificacao->assunto }}</a></th>
+                        <th class="text-center">{{ $notificacao->autor }}</th>
+                        <th class="text-center">
                             <ul>
                                 @foreach ($notificacao->notificacoes_alvo as $alvo)
                                 <li>{{ $alvo->alvo }}</li>
@@ -84,9 +85,11 @@
                             </ul>
                         </th>
                         @if($notificacao->publicado == true)
-                        <th><i class="fa-solid fa-check" style="color: #007013;"></i></th>
+                        <th class="text-center">Sim</th>
+                        <th class="text-center"><a href="{{ route('notificacao.atualizar', $notificacao->id) }}"><i title="Despublicar" class="fa-solid fa-eye-slash" style="color: #fe9595;"></i></a></th>
                         @else
-                        <th><i class="fa-solid fa-x" style="color: #bd0000;"></i></th>
+                        <th class="text-center">Não</th>
+                        <th class="text-center"><a href="{{ route('notificacao.atualizar', $notificacao->id) }}"><i title="Publicar" class="fa-solid fa-eye" style="color: #00b881;"></i></a></th>
                         @endif
                     </tr>
                     @endforeach

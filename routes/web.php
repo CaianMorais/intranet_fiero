@@ -40,6 +40,9 @@ Route::prefix('servicos')->group(function () {
 Route::prefix('notificacoes')->group(function () {
     Route::get('/', [NotificacoesController::class, 'criar'])->name('notificacao.home');
     Route::post('/store', [NotificacoesController::class, 'store'])->name('notificacao.store');
+    Route::get('/alterar/{id}', [NotificacoesController::class,'atualizarPublicado'])->name('notificacao.atualizar');
+    Route::get('/lista', [NotificacoesController::class,'lista'])->name('notificacoes.lista');
+    Route::get('/view/{id}', [NotificacoesController::class,'view'])->name('notificacoes.view');
 });
 
 

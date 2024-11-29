@@ -1,0 +1,16 @@
+<?php
+
+use App\Models\Notificacoes;
+
+if (!function_exists('verificarNotificacoes')){
+    function verificarNotificacoes($hostname = null){
+        $hostname = $hostname ?? gethostname();
+
+        return Notificacoes::where('publicado', true)
+        ->whereHas('notificacoes_alvo', function ($query) use ($hostname) {
+            $query->where('alvo', 'like', substr($hostname, 0, 6) . '%'); // Adiciona o caractere coringa "%"
+        })
+        ->orderBy('id','desc')
+        ->get();
+    }
+}

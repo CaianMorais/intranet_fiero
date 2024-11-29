@@ -17,7 +17,7 @@ function getDateTime() {
         alertaPonto = '<span style="color:#fc8803;"> &nbsp; <i class="fa-solid fa-right-long"></i> Lembrete: Marcar o ponto</span>';
     }
     //Entre 11:00 e 14:00, emite um alerta informando hora de almoço
-    else if ((hour === 11 && minute >= 1) || (hour === 13 && minute <= 59))
+    else if ((hour >= 11 && minute >= 1) && (hour <= 13 && minute <= 59))
     {
         alertaPonto = '<span style="color:#fc8803;"> &nbsp; <i class="fa-solid fa-right-long"></i> Horário de almoço</span>';
     }

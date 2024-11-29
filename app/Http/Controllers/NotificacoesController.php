@@ -18,12 +18,18 @@ class NotificacoesController extends Controller
         
         $cidades = Cidades::all();
         $unidades = UnidadesIntranet::all();
-        $notificacoes = Notificacoes::with('notificacoes_alvo')->get();
+        $notificacoes = Notificacoes::with('notificacoes_alvo')
+            ->orderBy('publicado', 'desc')
+            ->orderBy('id', 'desc')
+            ->get();
+
+        $notificacoes_ativas = verificarNotificacoes();
             
         return view('notificacoes.criar')
             ->with('cidades', $cidades)
             ->with('unidades', $unidades)
-            ->with('notificacoes', $notificacoes);
+            ->with('notificacoes', $notificacoes)
+            ->with('notificacoes_ativas', $notificacoes_ativas);
     }
 
     public function store(Request $request)
@@ -74,5 +80,54 @@ class NotificacoesController extends Controller
         }
 
         return redirect()->route('notificacao.home')->with('toast_success', 'Notificação criada com sucesso');
+    }
+    public function atualizarPublicado($id)
+    {
+        if (!auth()->check()){
+            return redirect()->back()
+            ->with('toast_error','Você tentou burlar uma notificação, os administradores foram alertados!');
+        }
+        $notificacao = Notificacoes::findOrFail($id);
+        
+        if ($notificacao->publicado == true){
+            $notificacao->publicado = false;
+            $notificacao->save();
+            return redirect()->back()
+            ->with('toast_success',"A notificação ID: {$notificacao->id} foi DESPUBLICADA com sucesso!");
+        }
+        else if ($notificacao->publicado == false){
+            $notificacao->publicado = true;
+            $notificacao->save();
+            return redirect()->back()
+            ->with('toast_success',"A notificação ID: {$notificacao->id} foi PUBLICADA com sucesso!");
+        }
+        else{
+            return redirect()->back()
+            ->with("toast_error","Não foi possível identificar o status dessa notificação, tente novamente.");
+        }
+    }
+
+    public function lista()
+    {
+        $notificacoes = verificarNotificacoes();
+
+        return view('notificacoes.lista')
+        ->with('notificacoes_ativas', $notificacoes);
+    }
+
+    public function view($id)
+    {
+        $notificacoes_ativas = verificarNotificacoes();
+        $notificacao = Notificacoes::findOrFail($id);
+
+        if (!auth()->check() && $notificacao->publicado == false)
+        {
+            return redirect()->back()
+            ->with('toast_error','Impossível ler essa mensagem, ela não está publicada');
+        }
+
+        return view('notificacoes.ver')
+            ->with('notificacao', $notificacao)
+            ->with('notificacoes_ativas', $notificacoes_ativas);
     }
 }

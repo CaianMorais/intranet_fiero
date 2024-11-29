@@ -12,7 +12,9 @@ class AuthController extends Controller
         if (auth()->check()) {
             return redirect("/")->with("toast_error", "Você já está logado");
         }
-        return view("intranet.login");
+        $notificacoes_ativas = verificarNotificacoes();
+        return view("intranet.login")
+            ->with('notificacoes_ativas', $notificacoes_ativas);
     }
 
     public function Autenticar(Request $request){
