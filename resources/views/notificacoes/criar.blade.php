@@ -34,7 +34,7 @@
 
             <br>
 
-            <h3>Selecione os destinatários dessa mensagem</h3>
+            <h3>Selecione os destinatários desta mensagem</h3>
             <div id="cidadesSelect"></div>
             <div id="unidadesSelect"></div>
             <div class="mt-4 text-end">
@@ -55,10 +55,16 @@
         <div class="col-lg-12 col-md-12 col-sm-12 col-xl-12 col-xs-12">
         <div class="witr_section_title">
             <div class="witr_section_title_inner text-center">
-                <h2>Gerenciar notificações</h2>				
+                <h2>Gerenciar notificações &nbsp; 
+                    <a type="button" data-bs-toggle="tooltip" data-bs-placement="top"
+                    data-bs-custom-class="custom-tooltip"
+                    data-bs-title="A tabela mostrará sempre os publicados acima e ordenados do mais recente para o mais antigo">
+                        <i class="fa-solid fa-circle-info"></i>
+                    </a>
+                </h2>
             </div>
         </div>
-            <table class="table table-bordered table-responsive table-striped">
+            <table class="table table-bordered table-responsive table-striped" id="tabelaNotificacoes">
                 <thead>
                     <tr>
                         <th class="text-center"><strong>ID</strong></th>
@@ -95,6 +101,9 @@
                     @endforeach
                 </tbody>
             </table>
+            <div class="pagination d-flex justify-content-center">
+                {{ $notificacoes->onEachSide(2)->links('pagination::bootstrap-4') }}
+            </div>
         </div>
     </div>
 </div>
@@ -104,10 +113,12 @@
 <script src="{{ asset('js/jquery-3.5.1.min.js') }}"></script>
 <script src="{{ asset('js/virtual-select.min.js') }}"></script>
 <script src="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js"></script>
-
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
 
 <script>
     $(document).ready(function() {
+        const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+        const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl));
         VirtualSelect.init({
             ele: '#cidadesSelect',
             multiple: false,

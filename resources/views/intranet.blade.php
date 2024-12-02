@@ -1,6 +1,19 @@
 @extends('layout')
 
 @section('content')
+	@if ($notificacoes_ativas->isNotEmpty())
+    <div class="toast-container position-fixed top-0 end-0 p-3 toast_delay">
+        <div id="liveToast" class="toast show" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header border-success">
+                <strong class="me-auto text-success">Nova mensagem</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body">
+                Você tem mensagens não lidas, acesse a aba "Avisos" para saber mais
+            </div>
+        </div>
+    </div>
+    @endif
 
 	<style>
 		.pagination svg.w-5, .pagination a[rel="prev"] svg, .pagination a[rel="next"] svg {

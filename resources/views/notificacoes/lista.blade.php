@@ -18,7 +18,12 @@
     <div class="row">
     <div class="witr_section_title mt-4 mb-4">
             <div class="witr_section_title_inner text-center">
-                <h2>Notificações</h2>				
+                <h2>Notificações</h2>
+                @if (auth()->check())
+                <div class="text-end">
+                    <a role="button" href="{{ route('notificacao.home') }}" class="btn btn-primary">Gerenciar</a>
+                </div>
+                @endif			
             </div>
         </div>
         @foreach ($notificacoes_ativas as $notificacao)

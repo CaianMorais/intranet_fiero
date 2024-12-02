@@ -19,7 +19,7 @@
         <div class="col-lg-12 col-md-12 col-sm-12 col-xl-12 col-xs-12">
             <div class="witr_section_title mt-4 mb-4">
                 <div class="witr_section_title_inner text-center">
-                    <h2>Visualização</h2>				
+                    <h2>Visualização - #{{ $notificacao->id }}</h2>				
                 </div>
             </div>
             {{-- AUTOR --}}

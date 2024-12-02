@@ -18,10 +18,11 @@ class NotificacoesController extends Controller
         
         $cidades = Cidades::all();
         $unidades = UnidadesIntranet::all();
+        $totalPage = 10;
         $notificacoes = Notificacoes::with('notificacoes_alvo')
             ->orderBy('publicado', 'desc')
             ->orderBy('id', 'desc')
-            ->get();
+            ->paginate($totalPage);
 
         $notificacoes_ativas = verificarNotificacoes();
             
@@ -93,13 +94,15 @@ class NotificacoesController extends Controller
             $notificacao->publicado = false;
             $notificacao->save();
             return redirect()->back()
-            ->with('toast_success',"A notificação ID: {$notificacao->id} foi DESPUBLICADA com sucesso!");
+            ->with('toast_success',"A notificação ID: {$notificacao->id} foi DESPUBLICADA com sucesso!")
+            ->withFragment('tabelaNotificacoes');
         }
         else if ($notificacao->publicado == false){
             $notificacao->publicado = true;
             $notificacao->save();
             return redirect()->back()
-            ->with('toast_success',"A notificação ID: {$notificacao->id} foi PUBLICADA com sucesso!");
+            ->with('toast_success',"A notificação ID: {$notificacao->id} foi PUBLICADA com sucesso!")
+            ->withFragment('tabelaNotificacoes');
         }
         else{
             return redirect()->back()
@@ -111,8 +114,19 @@ class NotificacoesController extends Controller
     {
         $notificacoes = verificarNotificacoes();
 
-        return view('notificacoes.lista')
-        ->with('notificacoes_ativas', $notificacoes);
+        if($notificacoes->isNotEmpty()){
+            return view('notificacoes.lista')
+            ->with('notificacoes_ativas', $notificacoes);
+        }
+        else if ($notificacoes->isEmpty() && auth()->check()){
+            return redirect()->action(
+                [NotificacoesController::class, 'criar']
+            )->with('toast_error', 'Não existem notificações publicadas, você foi redirecionado para o gerenciador de notificações.');
+        }
+        else{
+            return redirect()->back()
+            ->with('toast_error','Não existe mensagens para visualizar, esse ícone mudará ao receber mensagens novas.');
+        }
     }
 
     public function view($id)
