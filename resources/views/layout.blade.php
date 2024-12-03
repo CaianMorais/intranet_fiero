@@ -110,7 +110,6 @@
                         <div class="col-lg-3 col-md-3">				
                             <div class="footer-menu">
                                 <ul class="text-right">
-                                    <li><a target="_blank" href="https://github.com/CaianMorais/intranet_fiero_v2">Open Source</a></li>
                                     <li><a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#aboutIntranet"><i title="Sobre o Intranet" class="fa-solid fa-circle-info"></i></a></li>
                                 </ul> 				
                             </div>
@@ -134,7 +133,6 @@
                     <ul>
                         <li><i class="fa-solid fa-network-wired"></i></i>&nbsp; Sistema interno da FIERO</li>
                         <li><i class="fa-brands fa-php"></i>&nbsp; Desenvolvido em Laravel com PHP 7.4.33</li>
-                        <li><i class="fa-solid fa-code"></i>&nbsp; Software de código aberto</li>
                         <li><i class="fa-brands fa-html5"></i>&nbsp; Template gratuito <a target="_blank" href="https://www.templatemonster.com/pt-br/templates-de-site/189863.html">Solutech</a> </li>
                         <li><i class="fa-solid fa-terminal"></i>&nbsp; Dev: Caian Quirino</li>
                     </ul>
@@ -145,7 +143,10 @@
 
     {{-- Include All JS --}} 
     <script src="{{ asset('js/jquery-3.5.1.min.js') }}"></script>
+    {{-- popper.min.js importado antes do bootstrap.min.js --}}
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
     <script src="{{ asset('js/bootstrap.min.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js"></script>
     <script src="{{ asset('js/isotope.pkgd.min.js') }}"></script>
     <script src="{{ asset('js/slick.min.js') }}"></script>
     <script src="{{ asset('js/imagesloaded.pkgd.min.js') }}"></script>
@@ -159,10 +160,7 @@
     <script src="{{ asset('js/timer.js') }}"></script>
     <script src="{{ asset('js/select2.min.js') }}"></script>
     <script src="{{ asset('js/glpi.js') }}"></script>
-    <script src="{{ asset('js/jquery-3.5.1.min.js') }}"></script>
     <script src="{{ asset('js/virtual-select.min.js') }}"></script>
-    <script src="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
     <script src="{{ asset('js/notificacoes.js') }}"></script>
 </body>
 </html>
