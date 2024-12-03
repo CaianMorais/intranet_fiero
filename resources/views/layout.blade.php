@@ -13,6 +13,8 @@
 		<link rel="stylesheet" type="text/css" href="{{ asset('css/style.css') }}">
 		<link rel="stylesheet" type="text/css" href="{{ asset('css/responsive.css') }}">
         <link rel="stylesheet" type="text/css" href="{{ asset('css/select2.min.css') }}">
+        <link rel="stylesheet" href="{{ asset('css/virtual-select.min.css') }}">
+        <link href="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css" rel="stylesheet" />
     </head>
 <body style="min-height: 100vh;">
 
@@ -157,5 +159,10 @@
     <script src="{{ asset('js/timer.js') }}"></script>
     <script src="{{ asset('js/select2.min.js') }}"></script>
     <script src="{{ asset('js/glpi.js') }}"></script>
+    <script src="{{ asset('js/jquery-3.5.1.min.js') }}"></script>
+    <script src="{{ asset('js/virtual-select.min.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="{{ asset('js/notificacoes.js') }}"></script>
 </body>
 </html>
