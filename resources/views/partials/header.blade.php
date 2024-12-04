@@ -11,7 +11,7 @@
                 <li><a style="color:gray" href="https://outlook.office.com/owa/fiero.org.br" target="_blank"><i class="fa-solid fa-envelope"></i> Webmail</a></li>
                 <li><a style="color:gray" href="http://suporte.fiero.org.br/ramal/" target="_blank"><i class="fa-solid fa-address-card"></i> Ramais</a></li>
                 <li><a style="color:gray" href="{{route('intranet.encontrar')}}"><i class="fa-solid fa-location-dot"></i> Endereço Unidades</a></li>
-                @if ($notificacoes_ativas->isNotEmpty())
+                @if (isset($notificacoes_ativas) && $notificacoes_ativas->isNotEmpty())
                     <li><a style="color:gray" href="{{ route('notificacoes.lista') }}"><i class="fa-solid fa-envelope fa-bounce"></i> Avisos ({{ $notificacoes_ativas->count() }})</a></li>
                 @else 
                     <li><a style="color:gray" href="{{ route('notificacoes.lista') }}"><i class="fa-solid fa-envelope-open-text"></i> Avisos</a></li>

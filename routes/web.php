@@ -23,8 +23,8 @@ use App\Http\Controllers\NotificacoesController;
 Route::get('/', [IndexController::class, 'index'])->name('intranet.home');
 Route::get('/encontrar', [IndexController::class, 'Encontrar'])->name('intranet.encontrar');
 Route::get('/unidades/{idUnidade}', [IndexController::class,'getUnidades']);
-Route::get('/computadores', [GlpiController::class, 'Localizador'])->name('glpi.computadores');
-Route::get('/computadores/{idComputador}', [GlpiController::class, 'getComputer']);
+// Route::get('/computadores', [GlpiController::class, 'Localizador'])->name('glpi.computadores');
+// Route::get('/computadores/{idComputador}', [GlpiController::class, 'getComputer']);
 
 Route::get('/admin', [AuthController::class, 'Login'])->name('intranet.admin');
 Route::post('/auth', [AuthController::class,'Autenticar'])->name('intranet.auth');
