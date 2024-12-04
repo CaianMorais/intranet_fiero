@@ -2,7 +2,13 @@
 
 <div class="witr_section_title mt-4">
     <div class="witr_section_title_inner text-center">
-        <h2>Criar notificação</h2>				
+        <h2>Criar notificação &nbsp; 
+            <a type="button" data-bs-toggle="tooltip" data-bs-placement="bottom"
+                data-bs-custom-class="custom-tooltip"
+                data-bs-title="Depois de criado, a mensagem não poderá ser editada e nem deletada.">
+                    <i class="fa-solid fa-circle-info"></i>
+                </a>
+        </h2>				
     </div>
 </div>
 <form action="{{ route('notificacao.store') }}" method="post" enctype="multipart/form-data">

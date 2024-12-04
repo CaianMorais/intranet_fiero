@@ -31,7 +31,7 @@
                 <tr>
                     <th class="text-center"><a href="{{ route('notificacoes.view', $notificacao->id) }}">{{ $notificacao->id }}</a></th>
                     <th class="text-center">{{ date_format($notificacao->created_at,'d/m/y H:i:s') }}</th>
-                    <th class="text-center"><a href="{{ route('notificacoes.view', $notificacao->id) }}">{{ $notificacao->assunto }}</a></th>
+                    <th class="text-center"><a href="{{ route('notificacoes.view', $notificacao->id) }}" title="Clique para pré-visualizar">{{ $notificacao->assunto }} &nbsp; <i class="fa-solid fa-arrow-pointer"></i></a></th>
                     <th class="text-center">{{ $notificacao->autor }}</th>
                     <th class="text-center">
                         <ul>
