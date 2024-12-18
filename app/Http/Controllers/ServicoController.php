@@ -14,21 +14,30 @@ class ServicoController extends Controller
             'nome_servico' => 'required|string|max:50',
             'url_servico' => 'required|url',
             'cor_card_servico' => 'required|string|max:7',
-            'img_servico' => 'required|file|mimes:svg|max:1024',
+            'img_servico' => 'required|file|mimetypes:image/svg,image/svg+xml|max:4196',
         ]);
+        
 
-        $imgPath = $request->file('img_servico')->storeAs('images', $request->file('img_servico')->getClientOriginalName(), 'public');
+        $imgPath = null;
+        if ($request->hasFile('img_servico')) {
+            $imgPath = $request->file('img_servico')->storeAs(
+                'images', 
+                $request->file('img_servico')->getClientOriginalName(), 
+                'public'
+            );
+        }
 
         Servico::create([
             'nome_servico' => $request->input('nome_servico'),
             'url_servico' => $request->input('url_servico'),
             'cor_card_servico' => $request->input('cor_card_servico'),
-            'img_servico' => 'storage/' . $imgPath,
+            'img_servico' => $imgPath,
         ]);
 
         return redirect()->back()
-            ->with('toast_success', "Serviço {$request->input('nome_servico')} adicionado com sucesso em {$imgPath};");
+            ->with('toast_success', "Serviço '{$request->input('nome_servico')}' adicionado com sucesso!");
     }
+
 
     public function show($id)
     {
