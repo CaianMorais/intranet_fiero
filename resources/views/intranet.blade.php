@@ -28,7 +28,7 @@
 	</style>
 
 	<!-- solutech_serivce_bg_area -->
-	<div class="solutech_serivce_area serivce_bg pt-5">
+	<div class="solutech_serivce_area serivce_bg pt-2">
 		<div class="container">	
 			<div class="row">
 				<div class="col-lg-12">
@@ -37,7 +37,7 @@
                 	{{-- FIM DO CABEÇALHO COM MENU --}}
 				</div>							
 			</div>
-			<div class="row service_top">
+			<div class="row service_top" style="margin-top: 28px !important;">
 				{{-- INICIO CARD SERVICOS --}}
 
 				{{-- SE NÃO TIVER LOGADO!! (É USUÁRIO) --}}
