@@ -16,7 +16,7 @@
         <link rel="stylesheet" href="{{ asset('css/virtual-select.min.css') }}">
         <link href="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css" rel="stylesheet" />
     </head>
-<body class="bg-light" style="min-height: 100vh;">
+<body style="min-height: 100vh;">
 
     @if (session('toast_error'))
     <div class="toast-container position-fixed top-0 end-0 p-3 toast_delay">

@@ -37,7 +37,7 @@
                 	{{-- FIM DO CABEÇALHO COM MENU --}}
 				</div>							
 			</div>
-			<div class="row service_top" style="margin-top: 28px !important;">
+			<div class="row service_top" style="margin-top: 18px !important;">
 				{{-- INICIO CARD SERVICOS --}}
 
 				{{-- SE NÃO TIVER LOGADO!! (É USUÁRIO) --}}
