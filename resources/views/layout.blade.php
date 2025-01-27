@@ -48,7 +48,7 @@
     <div class="solutech-header-top" style="background-color: g;">
 		<div class="container">
 			<div class="row">
-				<div class="col-lg-8 col-xl-8 col-md-8">
+				<div class="col-xs-12 col-lg-12 col-xl-12 col-xxl-8 col-md-12 col-sm-12">
 					<div class="top-address text-left">
 						<p>
 							<span><i class="fas fa-map-pin"></i>Coordenação de Tecnologia de Informação</span>
@@ -60,7 +60,7 @@
 					</div>
 				</div>
 				<!-- TOP RIGHT -->
-				<div class="col-xs-12 col-lg-4 col-xl-4 col-md-4 col-sm-12 ">
+				<div class="col-xs-12 col-lg-12 col-xl-12 col-xxl-4 col-md-12 col-sm-12">
 					<div class="top-right-menu">
 						<ul class="social-icons text-right text_m_center">
 							<li><a href="https://portal.fiero.org.br" target="_blank"><img src="{{ asset('images/FIERO_sem_assinatura_negativa.svg') }}" style="width:60px; height: 15px;"></a></li>
@@ -73,10 +73,11 @@
 			</div>		
 		</div>
 	</div>
-
     {{-- FIM DO CABEÇALHO --}}
-    @yield('content')
+
     {{-- CONTEÚDO DA PÁGINA --}}
+    @yield('content')
+    {{-- FIM CONTEÚDO DA PÁGINA --}}
 
     {{-- RODAPÉ --}}
     <footer style="margin-top: auto;">
