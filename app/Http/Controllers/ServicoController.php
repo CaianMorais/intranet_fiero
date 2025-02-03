@@ -25,6 +25,7 @@ class ServicoController extends Controller
                 $request->file('img_servico')->getClientOriginalName(), 
                 'public'
             );
+            $imgPath = 'storage/' . $imgPath;
         }
 
         Servico::create([
