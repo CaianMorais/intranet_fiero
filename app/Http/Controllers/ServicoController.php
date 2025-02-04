@@ -38,8 +38,7 @@ class ServicoController extends Controller
         return redirect()->back()
             ->with('toast_success', "Serviço '{$request->input('nome_servico')}' adicionado com sucesso!");
     }
-
-
+    
     public function show($id)
     {
         $servico = Servico::findOrFail($id);
