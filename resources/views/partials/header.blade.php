@@ -8,7 +8,7 @@
             <ul class="social-icons text-right text_m_center">
                 <li><a style="color:gray" href="{{route('intranet.home')}}"><i class="fa-solid fa-house"></i> Início</a></li>
                 <li><a style="color:gray" href="https://portal.fiero.org.br" target="_blank"><i class="fa-regular fa-newspaper"></i> Portal</a></li>
-                <li><a style="color:gray" href="https://outlook.office.com/owa/fiero.org.br" target="_blank"><i class="fa-solid fa-envelope"></i> Webmail</a></li>
+                <li><a style="color:gray" href="https://outlook.office.com/mail/" target="_blank"><i class="fa-solid fa-envelope"></i> Webmail</a></li>
                 <li><a style="color:gray" href="http://suporte.fiero.org.br/ramal/" target="_blank"><i class="fa-solid fa-address-card"></i> Ramais</a></li>
                 <li><a style="color:gray" href="{{route('intranet.encontrar')}}"><i class="fa-solid fa-location-dot"></i> Endereço Unidades</a></li>
                 @if (isset($notificacoes_ativas) && $notificacoes_ativas->isNotEmpty())
