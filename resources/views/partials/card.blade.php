@@ -17,12 +17,12 @@
             </div>
             <h3>
                 @if(auth()->check())
-                    <a href="javascript:void(0);" class="edit-service-btn" 
+                    <a href="javascript:void(0);" class="edit-service-btn text-break" 
                        data-id="{{ $servico->id }}" data-bs-toggle="modal" data-bs-target="#editService">
                         {{ $servico->nome_servico }}
                     </a>
                 @else
-                    <a href="{{ $servico->url_servico }}" target="_blank">{{ $servico->nome_servico }}</a>
+                    <a class="text-break" href="{{ $servico->url_servico }}" target="_blank">{{ $servico->nome_servico }}</a>
                 @endif
             </h3>
             <div class="witr_feature2_icon">
