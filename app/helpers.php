@@ -10,7 +10,7 @@ if (!function_exists('verificarNotificacoes')){
 
         $hostname = gethostbyaddr($clientIp) ?? '';
 
-        Log::info('Hostname: ' . $hostname . ' IP: ' . $clientIp);
+        //Log::info('Hostname: ' . $hostname . ' IP: ' . $clientIp);
 
         return Notificacoes::where('publicado', true)
         ->whereHas('notificacoes_alvo', function ($query) use ($hostname) {
