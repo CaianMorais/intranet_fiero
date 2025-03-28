@@ -1,12 +1,15 @@
 <?php
 
 use App\Models\Notificacoes;
+use Illuminate\Support\Facades\Log;
 
 if (!function_exists('verificarNotificacoes')){
     function verificarNotificacoes($hostname = null){
         $clientIp = $_SERVER['REMOTE_ADDR'] ?? '';
 
         $hostname = gethostbyaddr($clientIp) ?? '';
+
+        Log::info('Hostname: ' . $hostname . ' IP: ' . $clientIp);
 
         return Notificacoes::where('publicado', true)
         ->whereHas('notificacoes_alvo', function ($query) use ($hostname) {
