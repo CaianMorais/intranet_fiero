@@ -9,7 +9,7 @@
                 <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
             </div>
             <div class="toast-body">
-                Você tem mensagens não lidas, acesse a aba "Avisos" para saber mais
+                Você tem mensagens novas, acesse a aba "Avisos" para saber mais
             </div>
         </div>
     </div>
