@@ -7,7 +7,7 @@ if (!function_exists('verificarNotificacoes')){
     function verificarNotificacoes($hostname = null){
         $clientIp = $_SERVER['REMOTE_ADDR'] ?? '';
 
-        $hostname = gethostbyaddr($clientIp) ?? '';
+        $hostname = gethostname() ?? '';
 
         Log::info('Hostname: ' . $hostname . ' IP: ' . $clientIp);
 
