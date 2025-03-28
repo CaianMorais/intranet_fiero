@@ -5,9 +5,10 @@ use Illuminate\Support\Facades\Log;
 
 if (!function_exists('verificarNotificacoes')){
     function verificarNotificacoes($hostname = null){
-        $clientIp = $_SERVER['REMOTE_ADDR'] ?? '';
+        //$clientIp = $_SERVER['REMOTE_ADDR'] ?? '';
+        $clientIp = request()->header('X-Forwarded-For') ?? request()->ip() ?? '';
 
-        $hostname = gethostname() ?? '';
+        $hostname = gethostbyaddr($clientIp) ?? '';
 
         Log::info('Hostname: ' . $hostname . ' IP: ' . $clientIp);
 
