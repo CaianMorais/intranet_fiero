@@ -1,19 +1,15 @@
 @extends('layout')
 
 @section('content')
-	@if ($notificacoes_ativas->isNotEmpty())
-    <div class="toast-container position-fixed top-0 end-0 p-3 toast_delay">
-        <div id="liveToast" class="toast show" role="alert" aria-live="assertive" aria-atomic="true">
-            <div class="toast-header border-success">
-                <strong class="me-auto text-success">Nova mensagem</strong>
-                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
-            </div>
-            <div class="toast-body">
-                Você tem mensagens novas, acesse a aba "Avisos" para saber mais
-            </div>
-        </div>
-    </div>
-    @endif
+	{{-- SE TIVER NOTIFICAÇÕES ATIVAS E O USUARIO ESTIVER DESLOGADO
+	CARREGA O SCRIPT QUE GERA O SWEET ALERT E SALVA NO NAVEGADOR
+	PARA NAO FICAR SE REPETINDO --}}
+	@if ($notificacoes_ativas->isNotEmpty() && !auth()->check())
+		<script>
+			window.notificacoesAtivas = @json($notificacoes_ativas->pluck('id'));
+		</script>
+		<script src="{{ asset('js/alerta-aviso.js') }}"></script>
+	@endif
 
 	<style>
 		.pagination svg.w-5, .pagination a[rel="prev"] svg, .pagination a[rel="next"] svg {
@@ -34,7 +30,7 @@
 				<div class="col-lg-12">
 					{{-- INICIO CABEÇALHO COM MENU --}}
 					@include('partials.header')
-                	{{-- FIM DO CABEÇALHO COM MENU --}}
+					{{-- FIM DO CABEÇALHO COM MENU --}}
 				</div>							
 			</div>
 			<div class="row service_top" style="margin-top: 18px !important;">
@@ -51,7 +47,7 @@
 					@foreach ($servicos as $servico)
 						@include('partials.card', ['servico' => $servico])
 					@endforeach
-					
+
 					{{-- CARD DE ADICIONAR (CASO LOGADO) --}}
 					@include('partials.add_card')
 
@@ -86,10 +82,10 @@
 	@endif
 
 	{{-- FIM DOS MODALS --}}
-	
+
 	{{-- CASO LOGADO, INICIA SCRIPTS PARA CONSULTA DOS MODALS --}}
 	@if(auth()->check())
 		<script src="{{ asset('js/servicos.js') }}"></script>
 	@endif
-	
+
 @endsection

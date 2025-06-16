@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-br" style="height: 100vh !important;">
 <head>
 		<meta charset="UTF-8">
 		<meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -15,8 +15,9 @@
         <link rel="stylesheet" type="text/css" href="{{ asset('css/select2.min.css') }}">
         <link rel="stylesheet" href="{{ asset('css/virtual-select.min.css') }}">
         <link href="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css" rel="stylesheet" />
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     </head>
-<body style="min-height: 100vh;">
+<body class="d-flex flex-column" style="min-height: 100vh;">
 
     @if (session('toast_error'))
     <div class="toast-container position-fixed top-0 end-0 p-3 toast_delay">
@@ -76,7 +77,9 @@
     {{-- FIM DO CABEÇALHO --}}
 
     {{-- CONTEÚDO DA PÁGINA --}}
-    @yield('content')
+    <main class="flex-grow-1">
+        @yield('content')
+    </main>
     {{-- FIM CONTEÚDO DA PÁGINA --}}
 
     {{-- RODAPÉ --}}
@@ -141,7 +144,6 @@
             </div>
         </div>
     </div>
-
     {{-- Include All JS --}} 
     <script src="{{ asset('js/jquery-3.5.1.min.js') }}"></script>
     {{-- popper.min.js importado antes do bootstrap.min.js --}}
