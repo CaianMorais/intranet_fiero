@@ -40,42 +40,48 @@ class NotificacoesController extends Controller
         //PARA TESTES
         //logger('Dados recebidos:', $request->all());
 
-        //SE AS UNIDADES FOR UM ARRAY, EXTRAI ELES DO JSON ANTES DE VALIDAR
-        if (is_array($request->input('siglas_unidade'))) {
-            $request->merge([
-                'siglas_unidade' => $request->input('siglas_unidade')[0],
-            ]);
+        //RECEBE OS DADOS DO REQUEST
+        $siglasJson = $request->input('siglas_unidade');
+        $cidadesJson = $request->input('sigla_cidade');
+
+        //VERIFICA SE SÃO ARRAYS
+        if (is_array($siglasJson)) {
+            $siglasJson = $siglasJson[0];
         }
+
+        if (is_array($cidadesJson)) {
+            $cidadesJson = $cidadesJson[0];
+        }
+
+        // Decodifica os JSONs
+        $siglasUnidade = json_decode($siglasJson, true);
+        $siglasCidade = json_decode($cidadesJson, true);
+
+        //VALIDA O ASSUNTO E A MSG
         $validatedData = $request->validate([
             'mensagem' => 'required|string',
             'assunto' => 'required|string',
-            'sigla_cidade' => 'required|string',
-            'siglas_unidade' => 'required|json',
         ]);
 
         //PARA TESTES
         //dd($validatedData);
         //logger('Siglas Unidade (validated):', $validatedData['siglas_unidade']);
+        //logger('Siglas Cidade (validated):', $validatedData['siglas_cidade']);
 
-        // DECODIFICA O JSON PARA FORMAR O ARRAY
-        $siglasUnidade = json_decode($validatedData['siglas_unidade'], true);
+        //CRIA A NOTIFICAÇÃO
+        $notificacao = Notificacoes::create([
+            'mensagem' => $validatedData['mensagem'],
+            'publicado' => true,
+            'assunto' => $validatedData['assunto'],
+            'autor' => auth()->user()->name,
+        ]);
 
-        //SE FOR UM ARRAY PARA O PHP
-        if (is_array($siglasUnidade)) {
-
-            //CRIA A NOTIFICAÇÃO
-            $notificacao = Notificacoes::create([
-                'mensagem' => $validatedData['mensagem'],
-                'publicado' => true,
-                'assunto' => $validatedData['assunto'],
-                'autor' => auth()->user()->name,
-            ]);
-
-            //PARA CADA UNIDADE NO ARRAY, GERA UM ALVO PARA A NOTIFICAÇÃO CRIADA ACIMA
-            foreach ($siglasUnidade as $siglaUnidade) {
+        //PARA CADA UNIDADE NO ARRAY, GERA UM ALVO PARA A NOTIFICAÇÃO CRIADA ACIMA
+        foreach ($siglasCidade as $cidade) {
+            foreach ($siglasUnidade as $unidade) {
                 NotificacoesAlvo::create([
                     'notificacao_id' => $notificacao->id,
-                    'alvo' => $validatedData['sigla_cidade'] . '-' . $siglaUnidade,
+                    'alvo' => "{$cidade}-{$unidade}",
                 ]);
             }
         }

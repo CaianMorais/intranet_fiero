@@ -139,6 +139,7 @@
                         <li><i class="fa-brands fa-php"></i>&nbsp; Desenvolvido em Laravel com PHP 7.4.33</li>
                         <li><i class="fa-brands fa-html5"></i>&nbsp; Template gratuito <a target="_blank" href="https://www.templatemonster.com/pt-br/templates-de-site/189863.html">Solutech</a> </li>
                         <li><i class="fa-solid fa-terminal"></i>&nbsp; Dev: Caian Quirino</li>
+                        <li><i class="fa-solid fa-pen-nib"></i>&nbsp; Intranet v.: 2.2.200625</li>
                     </ul>
                 </div>
             </div>

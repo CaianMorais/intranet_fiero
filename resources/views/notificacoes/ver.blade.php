@@ -25,7 +25,7 @@
             {{-- AUTOR --}}
             <h3>Detalhes</h3>
             <div>
-                <span><i class="fa-solid fa-user"></i> Publicado por: {{ $notificacao->autor }}</span>
+                <span><i class="fa-solid fa-user"></i> Publicado por: Coordenação de Tecnologia da Informação</span>
             </div>
             {{-- DATA DE CRIAÇÃO --}}
             <div>

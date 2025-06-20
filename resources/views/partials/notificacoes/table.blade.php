@@ -34,11 +34,12 @@
                     <th class="text-center"><a href="{{ route('notificacoes.view', $notificacao->id) }}" title="Clique para pré-visualizar">{{ $notificacao->assunto }} &nbsp; <i class="fa-solid fa-arrow-pointer"></i></a></th>
                     <th class="text-center">{{ $notificacao->autor }}</th>
                     <th class="text-center">
-                        <ul>
-                            @foreach ($notificacao->notificacoes_alvo as $alvo)
-                            <li>{{ $alvo->alvo }}</li>
-                            @endforeach
-                        </ul>
+                        <span 
+                            title="{{ implode(', ', $notificacao->notificacoes_alvo->pluck('alvo')->toArray()) }}" 
+                            data-bs-toggle="tooltip"
+                            data-bs-placement="top">
+                            {{ $notificacao->notificacoes_alvo->count() }} destino(s)
+                        </span>
                     </th>
                     @if($notificacao->publicado == true)
                     <th class="text-center">Sim</th>

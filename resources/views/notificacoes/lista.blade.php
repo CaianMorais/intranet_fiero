@@ -29,7 +29,7 @@
         @foreach ($notificacoes_ativas as $notificacao)
         <div class="col-lg-4 col-md-6 col-sm-12">
             <div class="wblog-content blog-content-2 all_blog_color">
-                <span><a href="javascript:void(0);" title="Autor da mensagem"><i class="fas fa-user"></i> {{ $notificacao->autor }} </a></span>
+                <span><a href="javascript:void(0);" title="Autor da mensagem"><i class="fas fa-user"></i> Coordenação de TI </a></span>
                 <span><i class="icofont-calendar"></i><a title="Data de criação" href="javascript:void(0);">{{ date_format($notificacao->created_at,'d/m/y H:i:s') }}</a></span>
                 <h5><a href="{{ route('notificacoes.view', $notificacao->id) }}">{{ $notificacao->assunto }}</a></h5>
                 <p>
