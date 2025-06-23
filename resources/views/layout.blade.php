@@ -165,6 +165,6 @@
     <script src="{{ asset('js/select2.min.js') }}"></script>
     <script src="{{ asset('js/glpi.js') }}"></script>
     <script src="{{ asset('js/virtual-select.min.js') }}"></script>
-    <script src="{{ asset('js/notificacoes.js') }}"></script>
+    <script src="{{ asset('js/notificacoes.js') }}?v={{ filemtime(public_path('js/notificacoes.js')) }}"></script>
 </body>
 </html>
