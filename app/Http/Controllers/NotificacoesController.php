@@ -74,6 +74,7 @@ class NotificacoesController extends Controller
             'publicado' => true,
             'assunto' => $validatedData['assunto'],
             'autor' => auth()->user()->name,
+            'visualizacoes' => 0,
         ]);
 
         //PARA CADA UNIDADE NO ARRAY, GERA UM ALVO PARA A NOTIFICAÇÃO CRIADA ACIMA
@@ -145,6 +146,8 @@ class NotificacoesController extends Controller
             return redirect()->back()
             ->with('toast_error','Impossível ler essa mensagem, ela não está publicada');
         }
+        $notificacao->visualizacoes++;
+        $notificacao->save();
 
         return view('notificacoes.ver')
             ->with('notificacao', $notificacao)

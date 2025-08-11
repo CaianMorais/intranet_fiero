@@ -20,6 +20,7 @@
                     <th class="text-center"><strong>ID</strong></th>
                     <th class="text-center"><strong>Criado em</strong></th>
                     <th class="text-center"><strong>Assunto</strong></th>
+                    <th class="text-center"><strong>Views</strong></th>
                     <th class="text-center"><strong>Autor</strong></th>
                     <th class="text-center"><strong>Alvo</strong></th>
                     <th class="text-center"><strong>Publicado?</strong></th>
@@ -31,7 +32,8 @@
                 <tr>
                     <th class="text-center"><a href="{{ route('notificacoes.view', $notificacao->id) }}">{{ $notificacao->id }}</a></th>
                     <th class="text-center">{{ date_format($notificacao->created_at,'d/m/y H:i:s') }}</th>
-                    <th class="text-center"><a href="{{ route('notificacoes.view', $notificacao->id) }}" title="Clique para pré-visualizar">{{ $notificacao->assunto }} &nbsp; <i class="fa-solid fa-arrow-pointer"></i></a></th>
+                    <th class="text-center"><a href="{{ route('notificacoes.view', $notificacao->id) }}" title="{{ $notificacao->assunto }}">{!! \Illuminate\Support\Str::limit(strip_tags($notificacao->assunto), 30, '...') !!} &nbsp; <i class="fa-solid fa-arrow-pointer"></i></a></th>
+                    <th class="text-center">{{ $notificacao->visualizacoes }}</th>
                     <th class="text-center">{{ $notificacao->autor }}</th>
                     <th class="text-center">
                         <span 

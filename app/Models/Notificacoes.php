@@ -9,7 +9,7 @@ class Notificacoes extends Model
 {
     protected $connection = 'mysql';
     protected $table = 'notificacoes';
-    protected $fillable = ['mensagem', 'publicado', 'assunto', 'autor'];
+    protected $fillable = ['mensagem', 'publicado', 'assunto', 'autor', 'visualizacoes'];
 
     public function notificacoes_alvo()
     {

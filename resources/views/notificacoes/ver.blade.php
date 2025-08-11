@@ -35,6 +35,12 @@
             <div>
                 <span><i class="fa-solid fa-quote-left"></i> Assunto: <strong>{{ $notificacao->assunto }}</strong></span>
             </div>
+            {{-- CONTAGEM DE VISUALIZAÇÕES --}}
+            @if(auth()->check())
+            <div>
+                <span><i class="fa-solid fa-eye"></i> Visualizações: <strong>{{ $notificacao->visualizacoes }}</strong></span>
+            </div>
+            @endif
 
             {{-- MENSAGEM --}}
             <h3 class="mt-4">Mensagem</h3>
