@@ -13,6 +13,7 @@ if (!function_exists('verificarNotificacoes')){
 
         // PROCURA A MAQUINA NO GLPI PELO IP
         $maquinaGlpi = Agents::with('glpi_computers')
+            ->whereRelation('glpi_computers', 'is_deleted', 0)
             ->where('remote_addr', $clientIp)
             ->first();
 
