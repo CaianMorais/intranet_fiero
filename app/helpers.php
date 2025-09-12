@@ -14,6 +14,7 @@ if (!function_exists('verificarNotificacoes')){
         // PROCURA A MAQUINA NO GLPI PELO IP
         $maquinaGlpi = Agents::with('glpi_computers')
             ->where('remote_addr', $clientIp)
+            ->where('is_active', true)
             ->first();
 
         // SE ACHAR, PEGA O HOSTNAME PELO GLPI
