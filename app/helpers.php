@@ -1,16 +1,33 @@
 <?php
 
+use App\Models\Agents;
 use App\Models\Notificacoes;
 use Illuminate\Support\Facades\Log;
 
 if (!function_exists('verificarNotificacoes')){
     function verificarNotificacoes($hostname = null){
         //$clientIp = $_SERVER['REMOTE_ADDR'] ?? '';
+
+        //PEGA O IP DA MAQUINA
         $clientIp = request()->header('X-Forwarded-For') ?? request()->ip() ?? '';
 
-        $hostname = gethostbyaddr($clientIp) ?? '';
+        // PROCURA A MAQUINA NO GLPI PELO IP
+        $maquinaGlpi = Agents::with('glpi_computers')
+            ->where('remote_addr', $clientIp)
+            ->first();
 
-        //Log::info('Hostname: ' . $hostname . ' IP: ' . $clientIp);
+        // SE ACHAR, PEGA O HOSTNAME PELO GLPI
+        if($maquinaGlpi && $maquinaGlpi->glpi_computers){
+            $hostname = $maquinaGlpi->glpi_computers->name ?? '';
+        }
+        else{
+            //SENAO ARMAZENA O IP COMO HOSTNAME (PRA NAO CRASHAR A CONSULTA)
+            $hostname = $clientIp;
+        }
+
+        //$hostname = gethostbyaddr($clientIp) ?? '';
+
+        Log::info('Hostname: ' . $hostname . ' IP: ' . $clientIp);
 
         return Notificacoes::where('publicado', true)
         ->whereHas('notificacoes_alvo', function ($query) use ($hostname) {
